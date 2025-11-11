@@ -4,7 +4,15 @@ import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, X, Code, Globe, Layers } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  X,
+  Code,
+  Globe,
+  Layers,
+  Loader2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useInViewAnimation } from "@/hooks/use-in-view-animation";
 
@@ -16,6 +24,7 @@ type Project = {
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
+  telegramUsername?: string;
   details: string;
 };
 
@@ -87,6 +96,7 @@ const projects: Project[] = [
     image: "/skywatcher.png",
     tags: ["Node.js", "Telegram API", "Open-Meteo API", "Firebase"],
     liveUrl: "https://weather-bot-q8fl.onrender.com",
+    telegramUsername: "@wtrRepo_bot",
     githubUrl:
       "https://github.com/mohith789p/Telegram-Bot/tree/main/Weather%20Bot",
     details:
@@ -99,6 +109,7 @@ const projects: Project[] = [
     image: "/genpic.png",
     tags: ["Node.js", "Telegram API", "Pollinations API", "Firebase"],
     liveUrl: "https://genpic-bot.onrender.com",
+    telegramUsername: "@genpicgp_bot",
     githubUrl:
       "https://github.com/mohith789p/Telegram-Bot/tree/main/PicGeneration%20Bot",
     details: "This Telegram bot generates pictures based on user prompts.",
@@ -110,6 +121,7 @@ const projects: Project[] = [
     image: "/checklist.png",
     tags: ["Node.js", "Telegram API", "Firebase"],
     liveUrl: "https://checklist-bot-tpib.onrender.com",
+    telegramUsername: "@prochecklist_bot",
     githubUrl:
       "https://github.com/mohith789p/Telegram-Bot/tree/main/Checklist%20Bot",
     details:
@@ -122,6 +134,7 @@ const projects: Project[] = [
     image: "/trackmytrain.png",
     tags: ["Node.js", "Telegram API", "Indian Railway API"],
     liveUrl: "https://trainlivestatus-bot.onrender.com",
+    telegramUsername: "@trackMyTrain_bot",
     githubUrl:
       "https://github.com/mohith789p/Telegram-Bot/tree/main/TrainStatus%20Bot",
     details:
@@ -135,6 +148,63 @@ export default function ProjectsSection() {
   const { ref, controls } = useInViewAnimation({
     threshold: 0.2,
   });
+
+  // track which project ids are currently being polled / waking
+  const [wakingIds, setWakingIds] = useState<Record<string, boolean>>({});
+  const setWaking = (id: string, val: boolean) =>
+    setWakingIds((s) => ({ ...s, [id]: val }));
+
+  // Try to detect if a project's liveUrl is a simple Render container returning
+  // "Telegram Bot is running" and, if so, open the Telegram bot instead.
+  const handleOpenLive = async (project?: Project | null) => {
+    // Guard early for null/undefined
+    if (!project || !project.liveUrl) return;
+
+    const liveUrl = project.liveUrl;
+    const telegramUsername = project.telegramUsername;
+    const proxyUrl = `/api/proxy?url=${encodeURIComponent(liveUrl)}`;
+
+    // mark as waking for UI
+    setWaking(project.id, true);
+
+    try {
+      const maxMs = 30000; // maximum wait time
+      const intervalMs = 2000; // poll interval
+      const start = Date.now();
+
+      while (Date.now() - start < maxMs) {
+        const resp = await fetch(proxyUrl, { method: "GET" });
+        if (resp.ok) {
+          const text = await resp.text();
+          if (
+            telegramUsername &&
+            typeof text === "string" &&
+            text.includes("Telegram Bot is running")
+          ) {
+            const username = telegramUsername.startsWith("@")
+              ? telegramUsername.slice(1)
+              : telegramUsername;
+            window.open(
+              `https://t.me/${username}`,
+              "_blank",
+              "noopener,noreferrer"
+            );
+            setWaking(project.id, false);
+            return;
+          }
+        }
+
+        // wait before next poll
+        await new Promise((r) => setTimeout(r, intervalMs));
+      }
+    } catch (e) {
+      // If proxy fetch fails, fall back to opening the original URL below.
+    }
+
+    // Timeout or error -> open the render page so user can see boot progress
+    setWaking(project.id, false);
+    window.open(liveUrl, "_blank", "noopener,noreferrer");
+  };
 
   const uniqueTags = [
     "All",
@@ -263,18 +333,18 @@ export default function ProjectsSection() {
 
                   {project.liveUrl && (
                     <Button
-                      asChild
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
+                      onClick={() => handleOpenLive(project)}
+                      aria-label={`Open ${project.title} live`}
+                      disabled={!!wakingIds[project.id]}
                     >
-                      <Link
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      {wakingIds[project.id] ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
                         <ExternalLink className="h-4 w-4" />
-                      </Link>
+                      )}
                     </Button>
                   )}
                 </div>
@@ -359,15 +429,23 @@ export default function ProjectsSection() {
                   )}
 
                   {selectedProject.liveUrl && (
-                    <Button asChild size="sm" className="gap-2">
-                      <Link
-                        href={selectedProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Live Demo
-                      </Link>
+                    <Button
+                      size="sm"
+                      className="gap-2"
+                      onClick={() => handleOpenLive(selectedProject)}
+                      disabled={!!wakingIds[selectedProject.id]}
+                    >
+                      {wakingIds[selectedProject.id] ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          Waking...
+                        </>
+                      ) : (
+                        <>
+                          <ExternalLink className="h-4 w-4" />
+                          Live Demo
+                        </>
+                      )}
                     </Button>
                   )}
                 </div>
