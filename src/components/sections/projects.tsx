@@ -140,6 +140,149 @@ const projects: Project[] = [
     details:
       "This Telegram bot provides real-time train running status and updates.",
   },
+  // {
+  //   id: "project-9",
+  //   title: "Edge-Deployed Driver Drowsiness Detection",
+  //   description:
+  //     "An end-to-end ML system that detects drowsiness in real-time. Built with a custom dataset, containerized using Docker, and deployed on an NVIDIA Jetson Nano for edge computing.",
+  //   image: "/project-drowsiness.jpg",
+  //   tags: [
+  //     "Python",
+  //     "PyTorch/TensorFlow",
+  //     "OpenCV",
+  //     "Docker",
+  //     "NVIDIA Jetson",
+  //     "Computer Vision",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "This project involved the full machine learning pipeline: collecting and annotating a custom dataset of driver behavior, training a convolutional neural network (CNN) for eye-state classification, containerizing the inference model with Docker for consistency, and finally deploying it on a Jetson Nano. The system processes a live video feed to monitor eye aspect ratio and head pose, triggering an alert upon detecting signs of drowsiness.",
+  // },
+  // {
+  //   id: "project-10",
+  //   title: "Smart Surveillance & Auto-Data Collector",
+  //   description:
+  //     "An intelligent edge system that automatically captures and stores images upon human detection, designed for creating custom computer vision datasets.",
+  //   image: "/project-dataset-collector.jpg",
+  //   tags: [
+  //     "Python",
+  //     "OpenCV",
+  //     "YOLO",
+  //     "NVIDIA Jetson",
+  //     "Edge AI",
+  //     "Automation",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "Deployed on a Jetson Nano, this system runs a lightweight YOLO model for real-time person detection. When a human is detected in the frame, the system automatically captures, timestamps, and saves the image to organized local storage. This automated pipeline significantly streamlines the process of building large, domain-specific datasets for training custom object detection models.",
+  // },
+  // {
+  //   id: "project-11",
+  //   title: "Gesture-Based Universal Media Controller",
+  //   description:
+  //     "A touch-free application that uses hand gestures to control media playback (play, pause, volume, seek) on a PC, powered by computer vision.",
+  //   image: "/project-gesture-media.jpg",
+  //   tags: [
+  //     "Python",
+  //     "MediaPipe",
+  //     "OpenCV",
+  //     "PyAutoGUI/pynput",
+  //     "Computer Vision",
+  //     "HCI",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "This project leverages Google's MediaPipe for robust hand landmark detection. By tracking specific finger positions and gestures in real-time via webcam, the application maps them to virtual keyboard commands (space, arrow keys, volume controls), creating an intuitive and contactless interface for managing any media player.",
+  // },
+  // {
+  //   id: "project-12",
+  //   title: "Vision-to-Text: Automated Video Describer",
+  //   description:
+  //     "A pipeline that extracts frames from videos and generates descriptive captions using a state-of-the-art vision-language AI model.",
+  //   image: "/project-video-describer.jpg",
+  //   tags: [
+  //     "Python",
+  //     "Salesforce BLIP",
+  //     "OpenCV",
+  //     "Transformers",
+  //     "NLP",
+  //     "Computer Vision",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "This tool processes video files by sampling frames at regular intervals using OpenCV. Each frame is then fed into the Salesforce BLIP (Bootstrapping Language-Image Pre-training) model, which generates a coherent and contextually relevant textual description. It demonstrates the practical integration of multimodal AI for automatic content annotation.",
+  // },
+  // {
+  //   id: "project-13",
+  //   title: "Automated Progress Tracking & Reminder System",
+  //   description:
+  //     "A no-code automation that enforces daily updates by sending personalized email reminders, syncing Google Sheets with Gmail.",
+  //   image: "/project-progress-tracker.jpg",
+  //   tags: [
+  //     "Make.com",
+  //     "Automation",
+  //     "Google Sheets API",
+  //     "Gmail API",
+  //     "No-Code Workflow",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "Built on Make.com (formerly Integromat), this scheduled automation monitors a shared Google Sheet every day at 9 PM. It identifies rows where the 'Daily Update' field is empty, dynamically fetches the corresponding team member's email, and triggers a personalized reminder email via Gmail, ensuring consistent reporting without manual intervention.",
+  // },
+  // {
+  //   id: "project-14",
+  //   title: "Gesture-Controlled Subway Surfers",
+  //   description:
+  //     "A fun and innovative project that allows users to play the popular mobile game 'Subway Surfers' on PC using only hand gestures.",
+  //   image: "/project-subway-surfers.jpg",
+  //   tags: [
+  //     "Python",
+  //     "MediaPipe",
+  //     "OpenCV",
+  //     "pynput",
+  //     "Game Automation",
+  //     "Computer Vision",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "This system uses MediaPipe's pose estimation to track the user's hand movements via webcam. Specific gestures (like a swipe left/right or an upward jump) are translated into keyboard inputs (arrow keys, spacebar) using the pynput library, allowing for full control of the game character in a completely touch-free manner.",
+  // },
+  // {
+  //   id: "project-15",
+  //   title: "KhelMitra - Digital Sports Talent Platform",
+  //   description:
+  //     "A concept application designed to bridge the gap between aspiring athletes and scouts by providing a digital platform to showcase talent.",
+  //   image: "/project-khelmitra.jpg",
+  //   tags: ["Product Ideation", "UI/UX", "Problem Solving", "Sports Tech"],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "KhelMitra was conceived to democratize talent discovery in sports. The platform would allow athletes to create digital profiles featuring video highlights, performance metrics, and achievements, enabling scouts to identify and evaluate potential talent remotely, thereby reducing dependency on physical trials and geographical barriers.",
+  // },
+  // {
+  //   id: "project-16",
+  //   title: "WhatsApp Automation Suite",
+  //   description:
+  //     "A set of Python tools for automating WhatsApp messaging, including bulk personalized dispatches and time-scheduled sends.",
+  //   image: "/project-whatsapp-automation.jpg",
+  //   tags: [
+  //     "Python",
+  //     "Selenium",
+  //     "pywhatkit",
+  //     "Web Automation",
+  //     "Task Scheduling",
+  //   ],
+  //   liveUrl: "#",
+  //   githubUrl: "#",
+  //   details:
+  //     "This suite comprises two tools: 1) A Selenium-based automation that can send personalized messages to a large list of contacts by controlling the WhatsApp Web interface. 2) A scheduler using pywhatkit to send single messages at pre-defined times. It explores different approaches to browser-based communication automation.",
+  // },
 ];
 
 export default function ProjectsSection() {
@@ -187,7 +330,7 @@ export default function ProjectsSection() {
             window.open(
               `https://t.me/${username}`,
               "_blank",
-              "noopener,noreferrer"
+              "noopener,noreferrer",
             );
             setWaking(project.id, false);
             return;
