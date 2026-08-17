@@ -4,7 +4,7 @@ export const profile = {
   name: "Potnuru Mohith",
   firstName: "POTNURU",
   lastName: "MOHITH",
-  tagline: "Software Developer | AI & GenAI Enthusiast",
+  tagline: "Software Developer | Generative AI",
   subHeadline: "Transforming ideas into reality with Python, OpenCV, and Full-Stack Engineering.",
   location: "Bhimavaram, India",
   institution: "Vishnu Institute of Technology",
@@ -15,7 +15,7 @@ export const profile = {
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/potnuru-mohith",
   github: "https://github.com/mohith789p",
-  resume: "#", // Placeholder for resume
+  resume: "resume.pdf", // Placeholder for resume
 };
 
 export const navLinks = [
@@ -28,52 +28,81 @@ export const navLinks = [
 
 export const experiences = [
   {
-    year: "2025",
-    title: "Java Full Stack Virtual Internship",
-    description: "Comprehensive training in Java, Spring Boot, and modern full-stack development practices.",
+    year: "2026",
+    title: "AI Engineer at Vishwa TBI",
+    description: "Developing and deploying edge AI solutions and machine learning pipelines on NVIDIA Jetson Nano platforms.",
+  },
+  {
+    year: "2026",
+    title: "AI & ML Virtual Internship at SmartBridge",
+    description: "Hands-on training and implementation of machine learning models, neural networks, and AI-driven applications.",
   },
   {
     year: "2025",
-    title: "AI & ML Virtual Internship",
-    description: "Hands-on experience with machine learning algorithms, neural networks, and AI model deployment.",
+    title: "Software Developer at Vishwa TBI",
+    description: "Building C/C++ embedded firmware, managing low-level hardware data streams, and optimizing real-time software on microcontrollers.",
   },
-  {
-    year: "2024",
-    title: "Android Development Virtual Internship",
-    description: "Mobile app development with Android SDK, Kotlin, and modern UI/UX principles.",
-  },
+];
+
+export const projectThemeColors = [
+  "#00E5FF",
+  "#7C3AED",
+  "#22C55E",
+  "#F59E0B",
+  "#F472B6",
+  "#38BDF8",
+  "#A3E635",
+  "#FB7185",
 ];
 
 export const projects = [
   {
-    title: "MediCore / AutoCleanX",
-    description: "Hardware/IoT project for automated surgical instrument cleaning. Awarded 2nd Prize at CRUX Expo.",
-    tags: ["IoT", "Hardware", "Automation"],
-    highlight: "🏆 2nd Prize - CRUX Expo",
+    title: "CodeAtlas",
+    description:
+      "AI-powered developer knowledge platform that analyzes GitHub repositories and enables semantic code search and RAG-based Q&A.",
+    tags: ["AI", "RAG", "FastAPI", "React", "PostgreSQL"],
+    link: "https://github.com/mohith789p/codeAtlas",
   },
   {
-    title: "Code Efficient Enhancer",
-    description: "AI-powered code optimization tool using the Mistral Model from Hugging Face.",
+    title: "Code-Assistant",
+    description:
+      "AI-powered code assistant for analyzing, improving, and optimizing source code using generative AI models.",
     tags: ["AI", "Python", "Hugging Face"],
+    link: "https://github.com/mohith789p/Code-Assistant",
   },
   {
-    title: "MediaGrid",
-    description: "A full-featured social media platform built with Next.js and Firebase.",
-    tags: ["Next.js", "Firebase", "React"],
-  },
-  {
-    title: "Touchless Media Control",
-    description: "Hand gesture control system using Python, OpenCV, and MediaPipe for touchless interaction.",
+    title: "Touchless Media Controller",
+    description:
+      "Touchless computer interaction system that uses hand gestures for controlling media playback.",
     tags: ["Python", "OpenCV", "MediaPipe"],
+    link: "https://github.com/mohith789p/touchless-media-controller",
   },
   {
-    title: "Sky Watcher Bot",
-    description: "Telegram bot providing real-time weather updates and forecasts.",
-    tags: ["Python", "Telegram API", "Weather API"],
+    title: "PicGeneration Bot",
+    description:
+      "Telegram bot that generates images from user prompts using generative AI.",
+    tags: ["AI", "Image Generation", "Python", "Telegram"],
+    link: "https://github.com/mohith789p/Telegram-Bot",
   },
   {
-    title: "GenPic Bot",
-    description: "AI-powered image generation bot using generative AI models.",
-    tags: ["AI", "Image Generation", "Bot"],
+    title: "Visual Interpreter",
+    description:
+      "Computer vision project for interpreting and understanding visual input using AI-based vision techniques.",
+    tags: ["AI", "Computer Vision", "Python"],
+    link: "https://github.com/mohith789p/visual-interpreter",
+  },
+  {
+    title: "Object Detection",
+    description:
+      "Real-time object detection system using computer vision and deep learning models.",
+    tags: ["Computer Vision", "Object Detection", "Python"],
+    link: "https://github.com/mohith789p/Vision-Hub/tree/main/object-detection",
+  },
+  {
+    title: "Hand Gesture Gaming",
+    description:
+      "Computer vision-based gaming system that uses real-time hand gestures as game controls.",
+    tags: ["Computer Vision", "MediaPipe", "Python", "Gaming"],
+    link: "https://github.com/mohith789p/Vision-Hub/tree/main/hand-gesture-gaming",
   },
 ];

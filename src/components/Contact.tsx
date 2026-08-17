@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { profile } from "@/lib/constants";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, ArrowUpRight } from "lucide-react";
 
 const contactInfo = [
     {
@@ -32,11 +32,10 @@ export default function Contact() {
     const containerRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(ref, { once: true, margin: "-50px" });
 
-    // Mouse follow glow effect
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
-    const springX = useSpring(mouseX, { stiffness: 100, damping: 20 });
-    const springY = useSpring(mouseY, { stiffness: 100, damping: 20 });
+    const springX = useSpring(mouseX, { stiffness: 120, damping: 18 });
+    const springY = useSpring(mouseY, { stiffness: 120, damping: 18 });
 
     useEffect(() => {
         const handleMouseMove = (e: MouseEvent) => {
@@ -60,16 +59,20 @@ export default function Contact() {
             ref={containerRef}
             className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 relative overflow-hidden bg-[#050505]"
         >
-            {/* Glow Mouse Follow Effect - hidden on touch devices */}
+            <div className="absolute inset-0 overflow-hidden">
+                <div className="absolute -left-20 top-16 h-64 w-64 rounded-full bg-[#00E5FF]/12 blur-3xl" />
+                <div className="absolute right-0 bottom-10 h-72 w-72 rounded-full bg-[#7C3AED]/12 blur-3xl" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_52%)]" />
+            </div>
+
             <motion.div
-                className="absolute w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] rounded-full pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-300 hidden md:block"
+                className="absolute hidden md:block pointer-events-none h-[420px] w-[420px] rounded-full opacity-70"
                 style={{
                     x: springX,
                     y: springY,
                     translateX: "-50%",
                     translateY: "-50%",
-                    background:
-                        "radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 40%, transparent 70%)",
+                    background: "radial-gradient(circle, rgba(0,229,255,0.12) 0%, rgba(0,229,255,0.06) 22%, rgba(124,58,237,0.04) 38%, transparent 72%)",
                 }}
             />
 
@@ -79,61 +82,93 @@ export default function Contact() {
                     initial={{ opacity: 0, y: 50 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.8 }}
+                    className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(17,24,39,0.9),rgba(15,23,42,0.72))] p-5 sm:p-7 md:p-10 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_25px_70px_rgba(0,0,0,0.45)]"
                 >
-                    {/* Section Header */}
-                    <div className="mb-10 sm:mb-12 md:mb-16 text-center">
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-white">
-                            Get In Touch
-                        </h2>
-                        <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl mx-auto px-2">
-                            Have a project in mind or want to collaborate? Feel free to reach out!
-                        </p>
-                        <div className="w-16 sm:w-20 h-1 bg-white rounded-full mx-auto mt-4 sm:mt-6" />
-                    </div>
+                    <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.08),transparent_20%,transparent_80%,rgba(0,229,255,0.06))]" />
 
-                    {/* Contact Cards - Stack on mobile, row on tablet+ */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-10">
-                        {contactInfo.map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.6, delay: index * 0.1 }}
-                                className="group p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all duration-300 text-center"
-                            >
-                                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform">
-                                    <item.icon size={20} className="text-white sm:w-6 sm:h-6" />
-                                </div>
-                                <p className="text-xs sm:text-sm text-[#a1a1aa] mb-1">{item.label}</p>
-                                {item.href ? (
-                                    <a
+                    <div className="relative z-10">
+                        <div className="mb-8 sm:mb-10 text-center">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/8 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#cdefff]">
+                                <span className="h-2 w-2 rounded-full bg-[#00E5FF] shadow-[0_0_12px_rgba(0,229,255,0.9)]" />
+                                Available for collaboration
+                            </span>
+
+                            <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+                                Let&apos;s build something remarkable
+                            </h2>
+                            <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-[#a1a1aa]">
+                                Have a project in mind or want to collaborate? I&apos;d love to hear about it.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-10">
+                            {contactInfo.map((item, index) => {
+                                const Icon = item.icon;
+
+                                return item.href ? (
+                                    <motion.a
+                                        key={index}
                                         href={item.href}
-                                        className="text-white font-medium hover:text-[#00ffff] transition-colors text-sm sm:text-base break-all"
+                                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                                        rel={item.href.startsWith("http") ? "noreferrer noopener" : undefined}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={isInView ? { opacity: 1, y: 0 } : {}}
+                                        transition={{ duration: 0.6, delay: index * 0.1 }}
+                                        whileHover={{ y: -6, scale: 1.01 }}
+                                        className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/4 p-4 sm:p-5 md:p-6 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:border-[#00E5FF]/40 hover:bg-[#00E5FF]/6"
                                     >
-                                        {item.value}
-                                    </a>
+                                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,229,255,0.18),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                                        <div className="relative z-10">
+                                            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/6 text-[#dffafe] shadow-[0_0_18px_rgba(0,229,255,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:border-[#00E5FF]/40 group-hover:text-[#00E5FF]">
+                                                <Icon size={20} />
+                                            </div>
+                                            <p className="mb-1 text-xs sm:text-sm uppercase tracking-[0.18em] text-[#a1a1aa]">{item.label}</p>
+                                            <p className="text-sm sm:text-base font-medium text-white transition-colors duration-300 group-hover:text-[#dffaff] break-all">
+                                                {item.value}
+                                            </p>
+                                        </div>
+                                    </motion.a>
                                 ) : (
-                                    <p className="text-white font-medium text-sm sm:text-base">{item.value}</p>
-                                )}
-                            </motion.div>
-                        ))}
-                    </div>
+                                    <motion.div
+                                        key={index}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={isInView ? { opacity: 1, y: 0 } : {}}
+                                        transition={{ duration: 0.6, delay: index * 0.1 }}
+                                        whileHover={{ y: -6 }}
+                                        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/4 p-4 sm:p-5 md:p-6 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:border-[#00E5FF]/40 hover:bg-[#00E5FF]/6"
+                                    >
+                                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,229,255,0.18),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                                        <div className="relative z-10">
+                                            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/6 text-[#dffafe] shadow-[0_0_18px_rgba(0,229,255,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:border-[#00E5FF]/40 group-hover:text-[#00E5FF]">
+                                                <Icon size={20} />
+                                            </div>
+                                            <p className="mb-1 text-xs sm:text-sm uppercase tracking-[0.18em] text-[#a1a1aa]">{item.label}</p>
+                                            <p className="text-sm sm:text-base font-medium text-white transition-colors duration-300 group-hover:text-[#dffaff]">{item.value}</p>
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
+                        </div>
 
-                    {/* Send Message CTA */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                        className="flex justify-center"
-                    >
-                        <a
-                            href={`mailto:${profile.email}`}
-                            className="group inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-white text-black font-semibold rounded-full hover:bg-white/90 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-white/20 text-sm sm:text-base"
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={isInView ? { opacity: 1, y: 0 } : {}}
+                            transition={{ duration: 0.6, delay: 0.4 }}
+                            className="flex justify-center"
                         >
-                            <Send size={18} className="sm:w-5 sm:h-5" />
-                            Send Message
-                        </a>
-                    </motion.div>
+                            <motion.a
+                                href={`mailto:${profile.email}`}
+                                whileHover={{ scale: 1.03, y: -2 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border border-[#00E5FF]/45 bg-[linear-gradient(135deg,#00E5FF_0%,#7C3AED_50%,#00E5FF_100%)] px-6 py-3.5 text-sm font-bold text-[#031018] shadow-[0_0_30px_rgba(0,229,255,0.35)] transition-all duration-300 sm:px-8 sm:text-base"
+                            >
+                                <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.55),transparent)] opacity-70 transition-transform duration-700 group-hover:translate-x-full" />
+                                <Send size={18} className="relative z-10" />
+                                <span className="relative z-10">Send Message</span>
+                                <ArrowUpRight size={18} className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </motion.a>
+                        </motion.div>
+                    </div>
                 </motion.div>
             </div>
         </section>

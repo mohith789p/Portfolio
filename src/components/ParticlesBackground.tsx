@@ -5,7 +5,13 @@ import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
 
-export default function ParticlesBackground() {
+export default function ParticlesBackground({
+    highlightLinks = false,
+    accentColor = "#00E5FF",
+}: {
+    highlightLinks?: boolean;
+    accentColor?: string;
+}) {
     const [init, setInit] = useState(false);
 
     useEffect(() => {
@@ -28,7 +34,7 @@ export default function ParticlesBackground() {
                 events: {
                     onHover: {
                         enable: true,
-                        mode: ["grab", "bubble"],
+                        mode: highlightLinks ? ["connect", "grab", "bubble"] : ["grab", "bubble"],
                     },
                     onClick: {
                         enable: true,
@@ -37,11 +43,20 @@ export default function ParticlesBackground() {
                 },
                 modes: {
                     grab: {
+                        distance: highlightLinks ? 220 : 180,
+                        links: {
+                            opacity: highlightLinks ? 1 : 0.6,
+                            color: highlightLinks ? accentColor : "#00ffff",
+                        },
+                    },
+                    connect: {
                         distance: 180,
                         links: {
-                            opacity: 0.6,
-                            color: "#00ffff",
+                            opacity: 1,
+                            color: accentColor,
+                            width: highlightLinks ? 2 : 1,
                         },
+                        radius: highlightLinks ? 150 : 120,
                     },
                     bubble: {
                         distance: 150,
@@ -57,19 +72,19 @@ export default function ParticlesBackground() {
             },
             particles: {
                 color: {
-                    value: ["#00ffff", "#ff00ff", "#00ff88", "#8888ff", "#ffffff"],
+                    value: [accentColor, "#ffffff", "#00ffff", "#ff00ff", "#8888ff"],
                 },
                 links: {
                     color: {
-                        value: ["#00ffff", "#ff00ff", "#00ff88"],
+                        value: highlightLinks ? [accentColor, "#ffffff", "#dbeafe"] : ["#00ffff", "#7dd3fc", "#ff00ff"],
                     },
-                    distance: 120,
+                    distance: highlightLinks ? 150 : 120,
                     enable: true,
-                    opacity: 0.25,
-                    width: 1,
+                    opacity: highlightLinks ? 1 : 0.25,
+                    width: highlightLinks ? 2 : 1,
                     triangles: {
-                        enable: true,
-                        opacity: 0.05,
+                        enable: highlightLinks,
+                        opacity: highlightLinks ? 0.12 : 0.05,
                     },
                 },
                 move: {
@@ -79,7 +94,7 @@ export default function ParticlesBackground() {
                         default: "bounce",
                     },
                     random: true,
-                    speed: { min: 0.5, max: 2 },
+                    speed: highlightLinks ? { min: 1.5, max: 3.5 } : { min: 0.5, max: 2 },
                     straight: false,
                     attract: {
                         enable: true,
@@ -93,7 +108,7 @@ export default function ParticlesBackground() {
                         enable: true,
                         area: 500,
                     },
-                    value: 100,
+                    value: highlightLinks ? 140 : 100,
                 },
                 opacity: {
                     value: { min: 0.3, max: 1 },
@@ -122,15 +137,15 @@ export default function ParticlesBackground() {
                         frequency: 0.05,
                         opacity: 1,
                         color: {
-                            value: ["#ffffff", "#00ffff", "#ff00ff"],
+                            value: ["#ffffff", accentColor, "#ff00ff"],
                         },
                     },
                     lines: {
                         enable: true,
                         frequency: 0.005,
-                        opacity: 0.5,
+                        opacity: highlightLinks ? 0.9 : 0.5,
                         color: {
-                            value: "#00ffff",
+                            value: highlightLinks ? accentColor : "#00ffff",
                         },
                     },
                 },
@@ -138,13 +153,13 @@ export default function ParticlesBackground() {
                     enable: true,
                     blur: 5,
                     color: {
-                        value: "#00ffff",
+                        value: accentColor,
                     },
                 },
             },
             detectRetina: true,
         }),
-        []
+        [accentColor, highlightLinks]
     );
 
     if (!init) {

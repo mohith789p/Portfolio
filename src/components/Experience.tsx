@@ -2,13 +2,39 @@
 
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { experiences } from "@/lib/constants";
 import { Briefcase } from "lucide-react";
 
 export default function Experience() {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-50px" });
+    const [scrollProgress, setScrollProgress] = useState(0);
+
+    useEffect(() => {
+        const updateScrollProgress = () => {
+            if (!ref.current) return;
+
+            const section = ref.current as HTMLElement;
+            const rect = section.getBoundingClientRect();
+            const startPoint = window.innerHeight * 0.8;
+            const progress = Math.min(
+                Math.max((startPoint - rect.top) / Math.max(rect.height, 1), 0),
+                1
+            );
+
+            setScrollProgress(progress);
+        };
+
+        updateScrollProgress();
+        window.addEventListener("scroll", updateScrollProgress, { passive: true });
+        window.addEventListener("resize", updateScrollProgress);
+
+        return () => {
+            window.removeEventListener("scroll", updateScrollProgress);
+            window.removeEventListener("resize", updateScrollProgress);
+        };
+    }, []);
 
     return (
         <section id="experience" className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 relative overflow-hidden">
@@ -49,57 +75,90 @@ export default function Experience() {
 
                     {/* Timeline - Simplified for mobile */}
                     <div className="relative">
-                        {/* Timeline line - left aligned on mobile, center on desktop */}
-                        <div className="absolute left-4 sm:left-6 md:left-1/2 top-0 bottom-0 w-px bg-white/20 md:-translate-x-1/2" />
+                        <div className="absolute left-4 top-0 bottom-0 w-px bg-white/20 sm:left-6 md:left-1/2 md:-translate-x-1/2" />
 
-                        {/* Timeline items */}
+                        <motion.div
+                            aria-hidden="true"
+                            className="absolute left-4 z-10 w-px bg-gradient-to-b from-[#00E5FF] via-[#00E5FF] to-transparent sm:left-6 md:left-1/2 md:-translate-x-1/2"
+                            style={{ top: 0, height: "18px" }}
+                            animate={{
+                                height: `${18 + scrollProgress * 100}%`,
+                            }}
+                            transition={{ type: "spring", stiffness: 110, damping: 18, mass: 0.7 }}
+                        />
+
                         <div className="space-y-8 sm:space-y-10 md:space-y-12">
-                            {experiences.map((exp, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                    transition={{ duration: 0.6, delay: index * 0.2 }}
-                                    className={`relative flex flex-col md:flex-row items-start gap-4 md:gap-8 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                            {experiences.map((exp, index) => {
+                                const segmentStart = index / experiences.length;
+                                const itemProgress = Math.min(Math.max((scrollProgress - segmentStart) * experiences.length, 0), 1);
+                                const dotVisible = itemProgress > 0.2;
+                                const cardVisible = itemProgress > 0.38;
+                                const fromDirection = index % 2 === 0 ? 80 : -80;
+                                const dotScale = dotVisible ? 1 : 0.2;
+                                const dotOpacity = dotVisible ? 1 : 0;
+                                const contentX = cardVisible ? 0 : fromDirection;
+                                const contentOpacity = cardVisible ? 1 : 0;
+
+                                return (
+                                    <motion.div
+                                        key={index}
+                                        initial={{ opacity: 0, y: 30, x: fromDirection }}
+                                        animate={
+                                            isInView
+                                                ? { opacity: contentOpacity, y: 0, x: contentX }
+                                                : { opacity: 0, y: 30, x: fromDirection }
+                                        }
+                                        transition={{ duration: 0.65, ease: "easeOut" }}
+                                        className={`relative flex flex-col items-start gap-4 md:flex-row md:gap-8 ${
+                                            index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                                         }`}
-                                >
-                                    {/* Content */}
-                                    <div
-                                        className={`flex-1 ml-10 sm:ml-14 md:ml-0 ${index % 2 === 0 ? "md:text-right md:pr-12 lg:pr-16" : "md:pl-12 lg:pl-16"
-                                            }`}
                                     >
-                                        <div className="p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-black/50 backdrop-blur-sm border border-white/10 hover-lift">
-                                            <span className="inline-block px-2.5 sm:px-3 py-1 rounded-full bg-white/10 text-xs sm:text-sm font-medium mb-2 sm:mb-3 text-white">
-                                                {exp.year}
-                                            </span>
-                                            <h3 className="text-lg sm:text-xl font-bold mb-1.5 sm:mb-2 text-white">
-                                                {exp.title}
-                                            </h3>
-                                            <p className="text-sm sm:text-base text-[#a1a1aa]">{exp.description}</p>
+                                        <div
+                                            className={`flex-1 ml-10 sm:ml-14 md:ml-0 ${
+                                                index % 2 === 0 ? "md:pr-12 lg:pr-16" : "md:pl-12 lg:pl-16"
+                                            }`}
+                                        >
+                                            <div
+                                                className={`rounded-xl border p-4 sm:p-5 md:p-6 sm:rounded-2xl transition-all duration-300 ${
+                                                    cardVisible
+                                                        ? "border-cyan-400/50 bg-white/[0.08] shadow-[0_0_18px_rgba(0,229,255,0.12)]"
+                                                        : "border-white/10 bg-black/50"
+                                                }`}
+                                            >
+                                                <span className="inline-block px-2.5 sm:px-3 py-1 rounded-full bg-[#00E5FF]/20 border border-[#00E5FF]/60 text-xs sm:text-sm font-medium mb-2 sm:mb-3 text-[#dff9ff] shadow-[0_0_16px_rgba(0,229,255,0.28)]">
+                                                    {exp.year}
+                                                </span>
+                                                <h3 className="text-lg sm:text-xl font-bold mb-1.5 sm:mb-2 bg-gradient-to-r from-[#dff9ff] via-[#7fe7ff] to-[#00E5FF] bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(0,229,255,0.4)]">
+                                                    {exp.title}
+                                                </h3>
+                                                <p className="text-sm sm:text-base text-left text-[#a1a1aa]">{exp.description}</p>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    {/* Center dot */}
-                                    <div className="absolute left-4 sm:left-6 md:left-1/2 transform -translate-x-1/2 w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white border-3 sm:border-4 border-[#050505] z-10" />
+                                        <motion.div
+                                            aria-hidden="true"
+                                            className="absolute left-4 top-1/2 z-20 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#050505] bg-white sm:left-6 md:left-1/2"
+                                            initial={{ opacity: 0, scale: 0.2 }}
+                                            animate={{
+                                                opacity: dotOpacity,
+                                                scale: dotScale,
+                                                backgroundColor: dotVisible ? "#00E5FF" : "#ffffff",
+                                                boxShadow: dotVisible ? "0 0 18px rgba(0,229,255,0.7)" : "0 0 0 rgba(0,0,0,0)",
+                                            }}
+                                            transition={{
+                                                opacity: { duration: 0.25, ease: "easeOut" },
+                                                scale: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                                                backgroundColor: { duration: 0.2 },
+                                                boxShadow: { duration: 0.2 },
+                                            }}
+                                        />
 
-                                    {/* Empty space for alignment - hidden on mobile */}
-                                    <div className="hidden md:block flex-1" />
-                                </motion.div>
-                            ))}
+                                        <div className="hidden md:block flex-1" />
+                                    </motion.div>
+                                );
+                            })}
                         </div>
                     </div>
-
-                    {/* Icon decoration */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                        transition={{ duration: 0.6, delay: 0.6 }}
-                        className="flex justify-center mt-10 sm:mt-12 md:mt-16"
-                    >
-                        <div className="p-3 sm:p-4 rounded-full bg-black/50 backdrop-blur-sm border border-white/10">
-                            <Briefcase size={24} className="text-white sm:w-8 sm:h-8" />
-                        </div>
-                    </motion.div>
                 </motion.div>
             </div>
         </section>

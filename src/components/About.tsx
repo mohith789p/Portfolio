@@ -4,126 +4,114 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { profile } from "@/lib/constants";
-import { MapPin, GraduationCap, Sparkles } from "lucide-react";
+import { BrainCircuit, Code2, GraduationCap, MapPin, Sparkles } from "lucide-react";
+
+const highlights = [
+    {
+        icon: Code2,
+        label: "Core Skills",
+        value: "Python, OpenCV, Next.js",
+    },
+    {
+        icon: BrainCircuit,
+        label: "Interests",
+        value: "AI, GenAI, automation",
+    },
+    {
+        icon: GraduationCap,
+        label: "Education",
+        value: profile.institution,
+    },
+    {
+        icon: MapPin,
+        label: "Location",
+        value: profile.location,
+    },
+];
 
 export default function About() {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-50px" });
 
     return (
-        <section id="about" className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 relative overflow-hidden">
-            {/* Fixed Image Background - Parallax Effect (disabled on mobile for performance) */}
-            <div
-                className="absolute inset-0 z-0"
-                style={{
-                    backgroundImage: "url('/me.png')",
-                    backgroundAttachment: "scroll",
-                    backgroundPosition: "center",
-                    backgroundSize: "cover",
-                    backgroundRepeat: "no-repeat",
-                }}
-            >
-                {/* Light overlay */}
-                <div className="absolute inset-0 bg-white/20" />
-                {/* Gradient overlays for smooth transitions */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-transparent to-[#050505]" />
+        <section id="about" className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 relative overflow-hidden bg-[#050505]">
+            <div className="absolute inset-0 z-0">
+                <div
+                    className="absolute inset-0 bg-cover bg-[42%_35%] bg-no-repeat"
+                    style={{ backgroundImage: "url('/me.png')" }}
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.9)_0%,rgba(5,5,5,0.6)_32%,rgba(5,5,5,0.8)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(0,229,255,0.08),transparent_34%),linear-gradient(180deg,rgba(5,5,5,0.2)_0%,rgba(13,13,15,0.42)_48%,rgba(5,5,5,0.65)_100%)]" />
+                <div className="absolute left-1/2 top-0 h-px w-[min(900px,90vw)] -translate-x-1/2 bg-white/15" />
             </div>
 
-            {/* Enable parallax on larger screens via CSS */}
-            <style jsx>{`
-        @media (min-width: 768px) {
-          div[style*="backgroundImage"] {
-            background-attachment: fixed !important;
-          }
-        }
-      `}</style>
-
-            <div className="max-w-5xl mx-auto relative z-10">
+            <div className="max-w-6xl mx-auto relative z-10">
                 <motion.div
                     ref={ref}
                     initial={{ opacity: 0, y: 50 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.8 }}
                 >
-                    {/* Section Header */}
-                    <div className="mb-10 sm:mb-12 md:mb-16 text-center">
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">
+                    <div className="mb-10 sm:mb-12 md:mb-14 text-left">
+                        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-white/55 mb-3">
+                            Introduction
+                        </p>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-white">
                             About Me
                         </h2>
-                        <div className="w-16 sm:w-20 h-1 bg-white rounded-full mx-auto" />
+                        <p className="text-sm sm:text-base text-[#a1a1aa] max-w-2xl px-0">
+                            A practical developer focused on turning ideas into reliable, useful software.
+                        </p>
+                        <div className="w-16 sm:w-20 h-1 rounded-full mt-4 sm:mt-6 bg-gradient-to-r from-white via-cyan-100 to-[#00E5FF]" />
                     </div>
 
-                    {/* Content Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-                        {/* Left - Description */}
-                        <div className="space-y-4 sm:space-y-6">
-                            <p className="text-base sm:text-lg text-[#d1d1d1] leading-relaxed">
-                                I&apos;m a passionate software developer with a deep interest in
-                                <span className="text-white font-medium"> Artificial Intelligence</span> and
-                                <span className="text-white font-medium"> Generative AI</span>.
-                                My journey in tech began with curiosity about how things work,
-                                and has evolved into a commitment to building innovative solutions.
-                            </p>
-                            <p className="text-base sm:text-lg text-[#d1d1d1] leading-relaxed">
-                                Currently pursuing my studies at
-                                <span className="text-white font-medium"> {profile.institution}</span>,
-                                I specialize in Python, OpenCV, and Full-Stack Engineering.
-                                I love transforming complex ideas into elegant, functional applications.
-                            </p>
-                        </div>
+                    <div className="flex flex-col justify-center text-left">
+                        <motion.div
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={isInView ? { opacity: 1, y: 0 } : {}}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="mb-6 sm:mb-8"
+                        >
+                            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-cyan-100/90 mb-5 shadow-[0_0_20px_rgba(0,229,255,0.08)]">
+                                <Sparkles size={16} className="text-[#00E5FF]" />
+                                Building at the intersection of AI and product engineering
+                            </div>
+                            <div className="space-y-4 sm:space-y-5">
+                                <p className="text-base sm:text-lg text-[#d1d1d1] leading-relaxed text-left">
+                                    I&apos;m a software developer with a strong interest in
+                                    <span className="text-white font-medium"> artificial intelligence</span>,
+                                    <span className="text-white font-medium"> generative AI</span>, and
+                                    full-stack development. I enjoy working across the stack, from
+                                    computer vision experiments to polished web applications.
+                                </p>
+                                <p className="text-base sm:text-lg text-[#d1d1d1] leading-relaxed text-left">
+                                    Currently studying at
+                                    <span className="text-white font-medium"> {profile.institution}</span>,
+                                    I focus on building practical projects with clean interfaces,
+                                    thoughtful architecture, and real-world utility.
+                                </p>
+                            </div>
+                        </motion.div>
 
-                        {/* Right - Info Cards */}
-                        <div className="space-y-3 sm:space-y-4">
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                                transition={{ duration: 0.6, delay: 0.2 }}
-                                className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-black/50 backdrop-blur-sm border border-white/10 hover-lift"
-                            >
-                                <div className="flex items-center gap-3 sm:gap-4">
-                                    <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-white/10">
-                                        <MapPin size={20} className="text-white sm:w-6 sm:h-6" />
+                        <div className="grid grid-cols-1 gap-3 text-left sm:grid-cols-2 xl:grid-cols-4 sm:gap-4">
+                            {highlights.map((item, index) => (
+                                <motion.div
+                                    key={item.label}
+                                    initial={{ opacity: 0, y: 18 }}
+                                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                                    transition={{ duration: 0.55, delay: 0.3 + index * 0.08 }}
+                                    whileHover={{ y: -3 }}
+                                    className="group rounded-lg border border-white/10 bg-[#0b0b0d] p-4 sm:p-5 transition-all duration-300 hover:border-cyan-400/30"
+                                >
+                                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#101418] text-[#00E5FF] transition-colors duration-300 group-hover:bg-[#111d24]">
+                                        <item.icon size={20} className="text-[#00E5FF]" />
                                     </div>
-                                    <div>
-                                        <p className="text-xs sm:text-sm text-[#a1a1aa]">Location</p>
-                                        <p className="font-semibold text-white text-sm sm:text-base">{profile.location}</p>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                                transition={{ duration: 0.6, delay: 0.3 }}
-                                className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-black/50 backdrop-blur-sm border border-white/10 hover-lift"
-                            >
-                                <div className="flex items-center gap-3 sm:gap-4">
-                                    <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-white/10">
-                                        <GraduationCap size={20} className="text-white sm:w-6 sm:h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-xs sm:text-sm text-[#a1a1aa]">Education</p>
-                                        <p className="font-semibold text-white text-sm sm:text-base">{profile.institution}</p>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                                transition={{ duration: 0.6, delay: 0.4 }}
-                                className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-black/50 backdrop-blur-sm border border-white/10 hover-lift"
-                            >
-                                <div className="flex items-center gap-3 sm:gap-4">
-                                    <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-white/10">
-                                        <Sparkles size={20} className="text-white sm:w-6 sm:h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-xs sm:text-sm text-[#a1a1aa]">Focus</p>
-                                        <p className="font-semibold text-white text-sm sm:text-base">AI & Full-Stack Engineering</p>
-                                    </div>
-                                </div>
-                            </motion.div>
+                                    <p className="text-xs sm:text-sm text-[#a1a1aa] transition-colors duration-300 group-hover:text-cyan-100">{item.label}</p>
+                                    <p className="mt-1 text-sm sm:text-base font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-[#dffbff]">
+                                        {item.value}
+                                    </p>
+                                </motion.div>
+                            ))}
                         </div>
                     </div>
                 </motion.div>
